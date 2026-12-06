@@ -49,7 +49,7 @@ class Relationship
         static::$declared[$id] = true;
 
         // While the action runs, a callback added with a higher priority still runs.
-        add_action('mb_relationships_init', function () {
+        add_action('mb_relationships_init', function (): void {
             MB_Relationships_API::register($this->build());
         }, doing_action('mb_relationships_init') ? PHP_INT_MAX : 10);
     }
@@ -102,7 +102,7 @@ class Relationship
      */
     public function build(): array
     {
-        if ($this->from === null || $this->to === null) {
+        if (! $this->from instanceof Side || ! $this->to instanceof Side) {
             throw new LogicException("The relationship '{$this->id}' needs a from and a to side.");
         }
 
@@ -118,7 +118,7 @@ class Relationship
             'from' => $from,
             'to' => $to,
             'reciprocal' => $this->reciprocal ?: null,
-        ], fn ($value) => $value !== null);
+        ], fn (string|array|true|null $value): bool => $value !== null);
     }
 
     /**
@@ -129,7 +129,7 @@ class Relationship
      */
     protected function ensureReciprocal(array $from, array $to): void
     {
-        $objects = fn (array $side) => array_intersect_key($side, array_flip(['object_type', 'post_type', 'taxonomy']));
+        $objects = fn (array $side): array => array_intersect_key($side, array_flip(['object_type', 'post_type', 'taxonomy']));
 
         if ($objects($from) !== $objects($to)) {
             throw new LogicException("The reciprocal relationship '{$this->id}' must connect objects of the same type.");

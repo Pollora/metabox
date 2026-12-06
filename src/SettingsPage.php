@@ -379,7 +379,7 @@ class SettingsPage implements Renderable
         }
 
         // Merge custom settings if they exist
-        if (! empty($this->settings)) {
+        if ($this->settings !== []) {
             $pageData = array_merge($pageData, $this->settings);
         }
 

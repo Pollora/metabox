@@ -60,9 +60,11 @@ class Group extends Field
             if ($field instanceof Column) {
                 throw new InvalidArgumentException('Columns are only supported in meta boxes and tabs: use columns() on the fields of the group.');
             }
+
             if (! $field instanceof Renderable) {
                 throw new InvalidArgumentException('All fields must implement Renderable.');
             }
+
             $this->fields[] = $field->build();
         }
 

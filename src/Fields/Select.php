@@ -16,7 +16,8 @@ class Select extends Field
 {
     use GeoBinding;
     use InputTooltip;
-    use Options, ToggleAll;
+    use Options;
+    use ToggleAll;
 
     /**
      * The type of input field. Defaults to 'select'.

@@ -17,7 +17,10 @@ use Pollora\Metabox\Validation\OptionValidation;
  */
 abstract class Media extends Field
 {
-    use ForceDelete, MaxFileUpload, MaxStatus, MimeType;
+    use ForceDelete;
+    use MaxFileUpload;
+    use MaxStatus;
+    use MimeType;
 
     /**
      * Where new files are added in the list.

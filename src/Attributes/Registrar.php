@@ -308,7 +308,7 @@ final class Registrar
             $location = null;
 
             foreach ($conditions as $key => $values) {
-                $location = $location === null ? Location::where($key, $values) : $location->andWhere($key, $values);
+                $location = $location?->andWhere($key, $values) ?? Location::where($key, $values);
             }
 
             $builder->location($location);

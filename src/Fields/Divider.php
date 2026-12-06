@@ -16,8 +16,9 @@ use Pollora\Metabox\Fields\Utils\Builder;
  */
 class Divider implements Renderable
 {
-    use Builder, Tab;
+    use Builder;
     use ConditionalLogic;
+    use Tab;
 
     /**
      * The type of field, set to 'divider'.

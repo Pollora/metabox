@@ -12,7 +12,8 @@ use Pollora\Metabox\Fields\Settings\Options;
  */
 class ImageSelect extends Field
 {
-    use Multiple, Options;
+    use Multiple;
+    use Options;
 
     /**
      * The type of the field.

@@ -46,7 +46,7 @@ trait Tooltip
             'icon' => $icon,
             'position' => $position === null ? null : OptionValidation::check($position, TooltipPosition::class),
             'allow_html' => $allowHtml ?: null,
-        ], fn ($value) => $value !== null);
+        ], fn (string|true|null $value): bool => $value !== null);
 
         return count($settings) === 1 ? $content : $settings;
     }
