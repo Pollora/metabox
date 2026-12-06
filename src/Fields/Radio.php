@@ -12,7 +12,8 @@ use Pollora\Metabox\Fields\Settings\Options;
  */
 class Radio extends Field
 {
-    use Inline, Options;
+    use Inline;
+    use Options;
 
     /**
      * The type of the field.

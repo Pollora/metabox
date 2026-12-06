@@ -58,12 +58,15 @@ class Tab extends Field
 
                 continue;
             }
+
             if (! $field instanceof Renderable) {
                 throw new InvalidArgumentException('All fields must implement Renderable.');
             }
+
             if (method_exists($field, 'tab')) {
                 $field->tab($this->id);
             }
+
             $this->fields[] = $field;
         }
 

@@ -13,7 +13,9 @@ use Pollora\Metabox\Fields\Settings\Options;
  */
 class ButtonGroup extends Field
 {
-    use Inline, Multiple, Options;
+    use Inline;
+    use Multiple;
+    use Options;
 
     /**
      * The type of input field. Set to 'button_group'.

@@ -12,7 +12,8 @@ use Pollora\Metabox\Fields\Settings\Size;
  */
 class Autocomplete extends Field
 {
-    use Options, Size;
+    use Options;
+    use Size;
 
     /**
      * The type of input field. Set to 'autocomplete'.

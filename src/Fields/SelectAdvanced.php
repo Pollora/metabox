@@ -18,7 +18,10 @@ class SelectAdvanced extends Field
 {
     use GeoBinding;
     use InputTooltip;
-    use JsOptions, Multiple, Options, ToggleAll;
+    use JsOptions;
+    use Multiple;
+    use Options;
+    use ToggleAll;
 
     /**
      * The type of input field. Defaults to 'select_advanced'.
