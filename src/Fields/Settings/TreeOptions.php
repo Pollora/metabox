@@ -68,7 +68,7 @@ trait TreeOptions
                 'value' => $value,
                 'label' => is_array($option) ? $option['label'] : $option,
                 'parent' => $parent,
-            ], fn ($item) => $item !== null);
+            ], fn (?string $item): bool => $item !== null);
 
             if (is_array($option)) {
                 $options = $this->treeOptions((array) ($option['children'] ?? []), $value, $options);

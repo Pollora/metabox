@@ -48,7 +48,7 @@ trait AdminColumn
         ?string $prepend = null,
         ?string $append = null,
     ): static {
-        $positions = array_filter(['before' => $before, 'after' => $after, 'replace' => $replace], fn ($column) => $column !== null);
+        $positions = array_filter(['before' => $before, 'after' => $after, 'replace' => $replace], fn (?string $column): bool => $column !== null);
 
         if (count($positions) > 1) {
             throw new InvalidArgumentException('An admin column can only be placed before, after or instead of one column.');
@@ -68,7 +68,7 @@ trait AdminColumn
             'filterable' => $filterable ?: null,
             'link' => $link === null ? null : OptionValidation::check($link, AdminColumnLink::class),
             'width' => $width,
-        ], fn ($value) => $value !== null);
+        ], fn (string|true|null $value): bool => $value !== null);
 
         $this->admin_columns = $settings === [] ? true : $settings;
 

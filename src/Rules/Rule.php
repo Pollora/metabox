@@ -17,12 +17,12 @@ final class Rule
     /**
      * Rules supported by include() and exclude().
      */
-    private const INCLUDE_EXCLUDE = 'include/exclude';
+    private const string INCLUDE_EXCLUDE = 'include/exclude';
 
     /**
      * Rules supported by show() and hide().
      */
-    private const SHOW_HIDE = 'show/hide';
+    private const string SHOW_HIDE = 'show/hide';
 
     /**
      * @param  string  $key  The Meta Box rule key.

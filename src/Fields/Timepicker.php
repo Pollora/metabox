@@ -16,8 +16,10 @@ use Pollora\Metabox\Fields\Settings\TimepickerOptions;
 class Timepicker extends Field
 {
     use AutocompleteAttribute;
-    use Inline, Size, TimepickerOptions;
+    use Inline;
     use InputTooltip;
+    use Size;
+    use TimepickerOptions;
 
     /**
      * The type of input field. Set to 'time'.

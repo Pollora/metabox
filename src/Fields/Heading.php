@@ -18,8 +18,10 @@ use Pollora\Metabox\Fields\Utils\Builder;
  */
 class Heading implements Renderable
 {
-    use Builder, Description, Tab;
+    use Builder;
     use ConditionalLogic;
+    use Description;
+    use Tab;
 
     /**
      * The type of field.

@@ -114,7 +114,7 @@ class Side
             'style' => $style === null ? null : OptionValidation::check($style, BoxStyle::class),
             'class' => $class,
             'hidden' => $hidden ?: null,
-        ], fn ($value) => $value !== null);
+        ], fn (string|true|null $value): bool => $value !== null);
 
         return $this;
     }
@@ -137,7 +137,7 @@ class Side
             'placeholder' => $placeholder,
             'max_clone' => $max,
             'query_args' => $queryArgs,
-        ], fn ($value) => $value !== null && $value !== []);
+        ], fn (string|int|array|null $value): bool => $value !== null && $value !== []);
 
         return $this;
     }
@@ -159,7 +159,7 @@ class Side
         ?string $title = null,
         string|AdminColumnLink|false|null $link = null,
     ): static {
-        $positions = array_filter(['before' => $before, 'after' => $after, 'replace' => $replace], fn ($column) => $column !== null);
+        $positions = array_filter(['before' => $before, 'after' => $after, 'replace' => $replace], fn (?string $column): bool => $column !== null);
 
         if (count($positions) > 1) {
             throw new InvalidArgumentException('An admin column can only be placed before, after or instead of one column.');
@@ -169,7 +169,7 @@ class Side
             'position' => $positions === [] ? null : key($positions).' '.current($positions),
             'title' => $title,
             'link' => $link === null || $link === false ? $link : OptionValidation::check($link, AdminColumnLink::class),
-        ], fn ($value) => $value !== null);
+        ], fn (string|false|null $value): bool => $value !== null);
 
         $this->adminColumn = $settings === [] ? true : $settings;
 
@@ -196,6 +196,6 @@ class Side
             'meta_box' => $this->metaBox,
             'field' => $other->field,
             'admin_column' => $this->adminColumn ?: null,
-        ], fn ($value) => $value !== null && $value !== []);
+        ], fn (string|true|array|null $value): bool => $value !== null && $value !== []);
     }
 }

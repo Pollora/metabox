@@ -17,8 +17,11 @@ use Pollora\Metabox\Fields\Settings\Size;
 class DatetimePicker extends Field
 {
     use AutocompleteAttribute;
-    use DateParams, Inline, JsOptions, Size;
+    use DateParams;
+    use Inline;
     use InputTooltip;
+    use JsOptions;
+    use Size;
 
     /**
      * The type of input field. Set to 'date'.

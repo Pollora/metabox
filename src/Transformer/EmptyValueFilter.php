@@ -14,6 +14,6 @@ final class EmptyValueFilter
      */
     public static function filter(array $values): array
     {
-        return array_filter($values, fn ($value) => (! is_array($value) && $value !== null) || (is_array($value) && ! empty($value)));
+        return array_filter($values, fn ($value): bool => (! is_array($value) && $value !== null) || (is_array($value) && $value !== []));
     }
 }

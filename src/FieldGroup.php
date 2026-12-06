@@ -552,7 +552,7 @@ class FieldGroup implements Renderable
      */
     public function geolocation(?string $apiKey = null, array $types = [], string|array $countries = []): static
     {
-        $countries = array_map('strtolower', (array) $countries);
+        $countries = array_map(strtolower(...), (array) $countries);
 
         foreach ($countries as $country) {
             if (! preg_match('/^[a-z]{2}$/', $country)) {
@@ -641,7 +641,7 @@ class FieldGroup implements Renderable
         unset($metaboxData['settings'], $metaboxData['location']);
 
         // Merge custom settings if they exist
-        if (! empty($this->settings)) {
+        if ($this->settings !== []) {
             $metaboxData = array_merge($metaboxData, $this->settings);
         }
 
@@ -656,7 +656,7 @@ class FieldGroup implements Renderable
      */
     protected function customTableSettings(): array
     {
-        if ($this->table !== null) {
+        if ($this->table instanceof TableName) {
             return ['table' => $this->table->resolve()];
         }
 

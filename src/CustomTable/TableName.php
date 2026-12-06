@@ -16,7 +16,7 @@ final class TableName
      * @param  string  $table  The table name without prefix, or a class with a getTable() method, such as an Eloquent model.
      * @param  bool  $prefix  Whether the WordPress table prefix is added.
      */
-    public function __construct(private string $table, private bool $prefix = true)
+    public function __construct(private readonly string $table, private readonly bool $prefix = true)
     {
         if (! self::isModelClass($table) && ! preg_match('/^[A-Za-z0-9_]+$/', $table)) {
             throw new InvalidArgumentException("The table name '{$table}' can only contain letters, digits and underscores.");

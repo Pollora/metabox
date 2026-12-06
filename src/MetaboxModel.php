@@ -64,7 +64,7 @@ class MetaboxModel
 
         static::$models[$name] = $this;
 
-        add_action('init', function () {
+        add_action('init', function (): void {
             mb_register_model($this->name, $this->build());
         }, doing_action('init') ? PHP_INT_MAX : 10);
     }
@@ -131,7 +131,7 @@ class MetaboxModel
             'item_added' => $itemAdded,
             'item_updated' => $itemUpdated,
             'item_deleted' => $itemDeleted,
-        ], fn ($label) => $label !== null);
+        ], fn (?string $label): bool => $label !== null);
 
         return $this;
     }
@@ -193,7 +193,7 @@ class MetaboxModel
     public function supports(string|ModelSupport ...$supports): static
     {
         $this->supports = array_values(array_unique(array_map(
-            fn ($support) => OptionValidation::check($support, ModelSupport::class),
+            fn (string|ModelSupport $support): string => OptionValidation::check($support, ModelSupport::class),
             $supports,
         )));
 
@@ -205,7 +205,7 @@ class MetaboxModel
      */
     public function getTable(): string
     {
-        if ($this->table === null) {
+        if (! $this->table instanceof TableName) {
             throw new LogicException("The model '{$this->name}' needs a table: call table().");
         }
 
@@ -228,6 +228,6 @@ class MetaboxModel
             'parent' => $this->parent,
             'capability' => $this->capability,
             'supports' => $this->supports,
-        ], fn ($value) => $value !== null && $value !== []);
+        ], fn (string|false|int|array|null $value): bool => $value !== null && $value !== []);
     }
 }

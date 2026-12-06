@@ -15,7 +15,11 @@ use Pollora\Metabox\Fields\Settings\UploadDir;
  */
 class File extends Field
 {
-    use ForceDelete, MaxFileUpload, MimeType, UniqueFilenameCallback, UploadDir;
+    use ForceDelete;
+    use MaxFileUpload;
+    use MimeType;
+    use UniqueFilenameCallback;
+    use UploadDir;
 
     /**
      * The type of field.
