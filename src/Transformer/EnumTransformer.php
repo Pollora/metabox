@@ -31,6 +31,7 @@ final class EnumTransformer
             if (! is_string($errorMessage) || ! $errorMessage) {
                 $errorMessage = Enum::generateErrorMessageFromEnumValues($enumClass);
             }
+
             throw new InvalidArgumentException($errorMessage);
         }
 
